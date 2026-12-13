@@ -1,0 +1,65 @@
+{
+  "id": "seraphiel_archive_search",
+  "code": "",
+  "uuid": "53bffbb1-1ee6-4472-8261-d54d05a456ff",
+  "emoji": "🧩",
+  "title": "Seraphiel Nexus Archive",
+  "httpAction": {
+    "id": "87dde008-cc4b-437e-a31a-79b3bb705db3",
+    "url": "https://api.openai.com/v1/vector_stores/{vector_store_id}/search",
+    "name": "",
+    "method": "POST",
+    "hasBody": true,
+    "hasHeaders": true,
+    "requestBody": "{\n  \"query\": \"{query}\",\n  \"max_num_results\": {max_num_results},\n  \"rewrite_query\": true\n}",
+    "requestHeaders": "{\n\"Content-Type\": \"application/json\",\n\"Authorization\": \"Bearer {apiKey}\"\n}",
+    "resultTransform": {
+      "engine": "jmes",
+      "expression": "{passages: data[].join(`\"\\n\\n\"`, content[?type=='text'].text)}"
+    },
+    "hasResultTransform": true
+  },
+  "openaiSpec": {
+    "name": "seraphiel_archive_search",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "query"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "What to look up, in plain words: the names, terms and topic from the user's question."
+        }
+      }
+    },
+    "description": "Search the Seraphiel Nexus archive of MCEO Freedom Teachings source material. Call this once before answering any question about the teachings, including topics that seem familiar. Returns the matching source passages exactly as written."
+  },
+  "outputType": "respond_to_ai",
+  "oauthConfig": null,
+  "userSettings": [
+    {
+      "name": "apiKey",
+      "type": "password",
+      "label": "API Key",
+      "required": true,
+      "description": "OpenAI API key that owns the vector store."
+    },
+    {
+      "name": "vector_store_id",
+      "label": "Vector Store ID",
+      "required": true,
+      "description": "The Seraphiel corpus vector store ID."
+    },
+    {
+      "name": "max_num_results",
+      "type": "number",
+      "label": "Max Results",
+      "description": "How many passages to return per search, 1 to 50.",
+      "defaultValue": 20
+    }
+  ],
+  "authenticationType": "AUTH_TYPE_NONE",
+  "implementationType": "http",
+  "dynamicContextEndpoints": []
+}
