@@ -61,5 +61,6 @@
   ],
   "authenticationType": "AUTH_TYPE_NONE",
   "implementationType": "http",
-  "dynamicContextEndpoints": []
+  "dynamicContextEndpoints": [],
+  "iconURL": "https://raw.githubusercontent.com/VMrandy/plugin-seraphiel-archive-search/main/icon.png"
 }
