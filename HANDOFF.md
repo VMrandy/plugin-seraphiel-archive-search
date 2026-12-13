@@ -1,4 +1,4 @@
-# Handoff — Seraphiel Nexus Archive search plugin
+# Handoff — Seraphiel Nexus search plugin
 
 Updated: 2026-12-13. This repo is meant to be public: keep API keys, vector store ids, corpus text and Seraphiel's instructions out of it.
 

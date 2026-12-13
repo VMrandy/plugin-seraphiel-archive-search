@@ -1,4 +1,4 @@
-# Seraphiel Nexus Archive search
+# Seraphiel Nexus search plugin
 
 Searches an OpenAI vector store directly (`POST /v1/vector_stores/{vector_store_id}/search`) and returns the matching source passages word for word to the AI model, as `{"passages": [...]}`. No second model call; file names and file ids are not passed on.
 
